@@ -7,7 +7,7 @@ local defaults = {
 		new_note = "<leader>nn",
 		find_note = "<leader>nf",
 		open_book = "<leader>nb",
-		slipt_page = "<leader>ns",
+		split_page = "<leader>ns",
 	},
 }
 
@@ -31,7 +31,7 @@ function M.new_note()
 	local ctx = get_context()
 	ensure_dir(M.config.notes_dir)
 
-	local title = vim.fn.input("Note titel: ")
+	local title = vim.fn.input("Note title: ")
 	if title == "" then
 		return
 	end
@@ -45,7 +45,7 @@ function M.new_note()
 		local lines = {
 			"---",
 			"title: " .. title,
-			"data: " .. os.date("%Y-%m-$d %H:%M"),
+			"date: " .. os.date("%Y-%m-%d %H:%M"),
 			"context: " .. ctx.cwd,
 			"workspace: " .. ctx.workspace,
 			"git: " .. tostring(ctx.is_git),
@@ -107,7 +107,7 @@ function M.setup(opts)
 	M.config = vim.tbl_deep_extend("force", {}, defaults, opts or {})
 
 	vim.keymap.set("n", M.config.keymaps.new_note, M.new_note, { desc = "[N]ote: [N]ew Note" })
-	vim.keymap.set("n", M.config.keymaps.split_page, M.split_page, { desc = "[Note]: [F]ind Note" })
+	vim.keymap.set("n", M.config.keymaps.find_note, M.find_note, { desc = "[Note]: [F]ind Note" })
 	vim.keymap.set("n", M.config.keymaps.open_book, M.open_book, { desc = "[N]ote: Note[b]ook-View" })
 	vim.keymap.set("n", M.config.keymaps.split_page, M.split_page, { desc = "[N]ote: [S]plit-Page" })
 end
