@@ -1,7 +1,7 @@
 local M = {}
 
 local defaults = {
-	notes_dir = vim.fn.expoand("~/notes"),
+	notes_dir = vim.fn.expand("~/notes"),
 	tree_width = 32,
 	keymaps = {
 		new_note = "<leader>nn",
