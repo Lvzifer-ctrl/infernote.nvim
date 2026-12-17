@@ -104,7 +104,7 @@ function M.split_page()
 end
 
 function M.setup(opts)
-	M.config = cim.tbl_deep_extend("force", {}, defaults, opts or {})
+	M.config = vim.tbl_deep_extend("force", {}, defaults, opts or {})
 
 	vim.keymap.set("n", M.config.keymaps.new_note, M.new_note, { desc = "[N]ote: [N]ew Note" })
 	vim.keymap.set("n", M.config.keymaps.split_page, M.split_page, { desc = "[Note]: [F]ind Note" })
